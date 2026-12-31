@@ -1,0 +1,1852 @@
+/* ========================================= */
+/* GLOBAL SETTINGS                           */
+/* ========================================= */
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #f5ead4;
+  background: #101b19;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --cream: #f2e7d0;
+  --muted: #b7b4a5;
+  --gold: #d7b879;
+  --red: #8f3d37;
+  --green: #172b25;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #101b19;
+}
+
+button {
+  font: inherit;
+}
+
+main {
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 76% 22%, #263c34 0%, transparent 38%),
+    linear-gradient(135deg, #101a19 0%, #14241f 56%, #101917 100%);
+}
+
+/* ========================================= */
+/* SNOWFALL                                  */
+/* ========================================= */
+
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowfall span {
+  position: absolute;
+  top: -12px;
+  display: block;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 0 5px rgba(255, 255, 255, 0.7),
+    0 0 12px rgba(220, 235, 255, 0.35);
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translate3d(35px, 110vh, 0);
+  }
+}
+
+/* ========================================= */
+/* AMBIENT LIGHTS                            */
+/* ========================================= */
+
+.ambient {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.ambient-one {
+  top: 20%;
+  left: -180px;
+  background: #9e3935;
+  opacity: 0.17;
+}
+
+.ambient-two {
+  top: 5%;
+  right: -180px;
+  background: #d8b36e;
+  opacity: 0.18;
+}
+
+/* ========================================= */
+/* TOPBAR                                    */
+/* ========================================= */
+
+.topbar {
+  height: 82px;
+  padding: 0 7.2%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(221, 198, 151, 0.13);
+  position: relative;
+  z-index: 6;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+}
+
+.brand-mark {
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid rgba(215, 184, 121, 0.55);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(215, 184, 121, 0.12);
+  transition: all 0.3s ease;
+}
+
+.brand-mark:hover {
+  box-shadow: 0 0 18px rgba(215, 184, 121, 0.6);
+  transform: rotate(15deg);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.season-label {
+  color: #b9b8a8;
+  font-size: 9px;
+  letter-spacing: 0.19em;
+}
+
+.season-label span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a94d42;
+  margin: 0 9px 1px 0;
+  box-shadow: 0 0 9px #c26d58;
+}
+
+.sound-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: #d9c99f;
+  border: 0;
+  cursor: pointer;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+
+/* ========================================= */
+/* HERO SECTION                              */
+/* ========================================= */
+
+.hero {
+  min-height: 610px;
+  padding: 70px 7.2% 40px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  position: relative;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  padding: 10px 0 20px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 0.23em;
+  margin-bottom: 26px;
+}
+
+.eyebrow-line {
+  height: 1px;
+  width: 26px;
+  background: #a88650;
+  opacity: 0.7;
+}
+
+h1,
+h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(47px, 5.3vw, 76px);
+  line-height: 0.99;
+  letter-spacing: -0.035em;
+  margin: 0;
+  color: #f4ead9;
+}
+
+h1 em,
+.lower-section h2 em {
+  color: #d8b779;
+  font-weight: 400;
+  text-shadow: 0 0 20px rgba(215, 184, 121, 0.25);
+}
+
+.hero-description {
+  max-width: 385px;
+  color: #b8b9ad;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 26px 0 30px;
+}
+
+.primary-button {
+  height: 49px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid #d7b879;
+  background: linear-gradient(110deg, #963e36, #71342f, #8b3d34);
+  color: #fff1d9;
+  font-size: 9px;
+  letter-spacing: 0.17em;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.primary-button:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 15px rgba(215, 184, 121, 0.5),
+    0 0 35px rgba(143, 61, 55, 0.25);
+}
+
+.button-arrow {
+  margin-left: 15px;
+  font-size: 16px;
+  color: #e6c98f;
+}
+
+.hero-footnote {
+  margin-top: 19px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #898f83;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.hero-footnote svg {
+  color: var(--gold);
+}
+
+/* ========================================= */
+/* HOGWARTS CASTLE SCENE                     */
+/* ========================================= */
+
+.castle-scene {
+  height: 445px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 65%,
+      rgba(218, 170, 94, 0.2),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 80% 15%,
+      rgba(91, 112, 128, 0.2),
+      transparent 35%
+    ),
+    linear-gradient(
+      180deg,
+      #101d25 0%,
+      #172c30 55%,
+      #14251f 100%
+    );
+  border-bottom: 1px solid rgba(226, 209, 173, 0.35);
+}
+
+.castle-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 15% 80%,
+      rgba(180, 65, 55, 0.12),
+      transparent 20%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(215, 184, 121, 0.12),
+      transparent 20%
+    );
+  animation: christmasGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes christmasGlow {
+  from {
+    opacity: 0.4;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========================================= */
+/* MOON                                      */
+/* ========================================= */
+
+.moon {
+  position: absolute;
+  top: 52px;
+  right: 18%;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fff9e8,
+    #e8d9b7 65%,
+    #c9b88f
+  );
+  opacity: 0.95;
+  box-shadow:
+    0 0 25px rgba(255, 239, 197, 0.5),
+    0 0 65px rgba(255, 239, 197, 0.3),
+    0 0 120px rgba(255, 239, 197, 0.15);
+  animation: moonGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes moonGlow {
+  from {
+    filter: brightness(0.9);
+    box-shadow: 0 0 35px rgba(255, 239, 197, 0.3);
+  }
+
+  to {
+    filter: brightness(1.2);
+    box-shadow:
+      0 0 50px rgba(255, 239, 197, 0.6),
+      0 0 100px rgba(255, 239, 197, 0.2);
+  }
+}
+
+/* ========================================= */
+/* STARS                                     */
+/* ========================================= */
+
+.star-field i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff1c9;
+  box-shadow:
+    0 0 5px #fff1c9,
+    0 0 12px rgba(255, 220, 145, 0.8);
+  animation: starTwinkle 2.5s ease-in-out infinite alternate;
+}
+
+.star-field i:nth-child(3n) {
+  animation-delay: 1s;
+}
+
+.star-field i:nth-child(4n) {
+  animation-delay: 1.7s;
+}
+
+@keyframes starTwinkle {
+  from {
+    opacity: 0.25;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* ========================================= */
+/* DISTANT HILLS                             */
+/* ========================================= */
+
+.distant-hill {
+  position: absolute;
+  bottom: 0;
+  left: -5%;
+  width: 110%;
+  border-radius: 50% 50% 0 0;
+}
+
+.hill-back {
+  height: 145px;
+  background: #1c332c;
+  bottom: 16px;
+}
+
+.hill-front {
+  height: 92px;
+  background: #132720;
+}
+
+/* ========================================= */
+/* CASTLE                                    */
+/* ========================================= */
+
+.castle {
+  position: absolute;
+  z-index: 2;
+  bottom: 74px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(470px, 90%);
+  height: 255px;
+  filter:
+    drop-shadow(0 0 15px rgba(218, 174, 103, 0.2))
+    drop-shadow(0 0 35px rgba(218, 174, 103, 0.12));
+}
+
+.castle-main {
+  position: absolute;
+  left: 24%;
+  bottom: 0;
+  width: 52%;
+  height: 190px;
+  background: linear-gradient(
+    90deg,
+    #253b34,
+    #52614e 45%,
+    #384b3d 75%,
+    #22372e
+  );
+  border: 1px solid rgba(218, 197, 151, 0.25);
+  box-shadow:
+    inset 0 0 25px rgba(0, 0, 0, 0.25),
+    0 0 20px rgba(224, 174, 105, 0.08);
+}
+
+.hall-roof {
+  position: absolute;
+  top: -36px;
+  left: -5%;
+  width: 110%;
+  height: 42px;
+  background: linear-gradient(
+    180deg,
+    #e6e4d8 0%,
+    #bfc9c0 20%,
+    #34483d 45%,
+    #26382f 100%
+  );
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  border-bottom: 1px solid #92794e;
+}
+
+.hall-body {
+  position: absolute;
+  inset: 35px 15px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(13, 28, 24, 0.2),
+    rgba(224, 171, 91, 0.09),
+    rgba(13, 28, 24, 0.2)
+  );
+}
+
+/* ========================================= */
+/* CASTLE WINDOWS                            */
+/* ========================================= */
+
+.window {
+  position: absolute;
+  top: 20px;
+  width: 15px;
+  height: 31px;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(
+    180deg,
+    #fff0b5,
+    #e8b65e 65%,
+    #b97a3d
+  );
+  box-shadow:
+    0 0 8px #ffdf91,
+    0 0 18px rgba(255, 195, 95, 0.8),
+    0 0 30px rgba(255, 170, 65, 0.35);
+  animation: magicalLight 3s ease-in-out infinite alternate;
+  opacity: 0.9;
+}
+
+.w1 {
+  left: 14%;
+}
+
+.w2 {
+  left: 46%;
+}
+
+.w3 {
+  right: 14%;
+}
+
+/* ========================================= */
+/* CASTLE DOOR                               */
+/* ========================================= */
+
+.door {
+  position: absolute;
+  bottom: 0;
+  left: 43%;
+  width: 32px;
+  height: 58px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(90deg, #101b18, #29382d, #101b18);
+  border: 1px solid rgba(218, 184, 121, 0.35);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.7);
+}
+
+/* ========================================= */
+/* CASTLE WINGS                              */
+/* ========================================= */
+
+.castle-wing {
+  position: absolute;
+  bottom: 0;
+  width: 26%;
+  height: 112px;
+  background: linear-gradient(
+    90deg,
+    #263a31,
+    #53604a 50%,
+    #293d32
+  );
+  border: 1px solid rgba(218, 197, 151, 0.22);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.25);
+}
+
+.wing-left {
+  left: 0;
+}
+
+.wing-right {
+  right: 0;
+}
+
+.castle-wing::before {
+  content: "";
+  position: absolute;
+  top: -26px;
+  left: -5%;
+  width: 110%;
+  height: 30px;
+  background: linear-gradient(
+    180deg,
+    #e6e4d8 0%,
+    #bfc9c0 20%,
+    #34483d 45%,
+    #26382f 100%
+  );
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+
+.castle-wing span {
+  position: relative;
+  display: inline-block;
+  margin: 38px 7px 0;
+  width: 9px;
+  height: 19px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(
+    180deg,
+    #fff0b5,
+    #e8b65e 65%,
+    #b97a3d
+  );
+  box-shadow:
+    0 0 8px #ffdf91,
+    0 0 18px rgba(255, 195, 95, 0.8);
+  animation: magicalLight 3s ease-in-out infinite alternate;
+}
+
+/* ========================================= */
+/* CASTLE TOWERS                             */
+/* ========================================= */
+
+.tower {
+  position: absolute;
+  bottom: 145px;
+  width: 48px;
+  height: 90px;
+  background: linear-gradient(
+    90deg,
+    #25372f,
+    #58624d 50%,
+    #293c32
+  );
+  border: 1px solid rgba(218, 197, 151, 0.3);
+  box-shadow:
+    inset 0 0 15px rgba(0, 0, 0, 0.3),
+    0 0 12px rgba(225, 183, 113, 0.08);
+}
+
+.tower::before {
+  content: "";
+  position: absolute;
+  top: -37px;
+  left: -7px;
+  width: 60px;
+  height: 40px;
+  background: linear-gradient(
+    180deg,
+    #e6e4d8 0%,
+    #bfc9c0 20%,
+    #34483d 45%,
+    #26382f 100%
+  );
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.tower b {
+  position: absolute;
+  top: 23px;
+  left: 17px;
+  width: 12px;
+  height: 24px;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(
+    180deg,
+    #fff0b5,
+    #e8b65e 65%,
+    #b97a3d
+  );
+  box-shadow:
+    0 0 8px #ffdf91,
+    0 0 18px rgba(255, 195, 95, 0.8);
+  animation: magicalLight 3s ease-in-out infinite alternate;
+}
+
+.tower i {
+  position: absolute;
+  top: -43px;
+  left: 22px;
+  width: 2px;
+  height: 12px;
+  background: #bca77e;
+}
+
+.tower-left {
+  left: 7%;
+}
+
+.tower-center {
+  left: 43%;
+  bottom: 168px;
+  transform: scale(1.18);
+}
+
+.tower-right {
+  right: 7%;
+}
+
+/* ========================================= */
+/* EXTRA CASTLE SPIRES                       */
+/* ========================================= */
+
+.castle-spire {
+  position: absolute;
+  bottom: 85px;
+  width: 35px;
+  height: 115px;
+  z-index: 2;
+  background: linear-gradient(90deg, #24372f, #52614c, #24372f);
+  border: 1px solid rgba(218, 197, 151, 0.25);
+}
+
+.castle-spire::before {
+  content: "";
+  position: absolute;
+  top: -38px;
+  left: -8px;
+  width: 50px;
+  height: 40px;
+  background: linear-gradient(180deg, #d9d9cd, #52614c 55%, #26382f);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.spire-left {
+  left: 15%;
+}
+
+.spire-right {
+  right: 15%;
+}
+
+.spire-back {
+  left: 48%;
+  bottom: 145px;
+  transform: scale(0.8);
+}
+
+.spire-window {
+  position: absolute;
+  top: 25px;
+  left: 12px;
+  width: 10px;
+  height: 22px;
+  border-radius: 8px 8px 0 0;
+  background: #f5d58d;
+  box-shadow: 0 0 12px #f5d58d;
+}
+
+.spire-flag {
+  position: absolute;
+  top: -47px;
+  left: 17px;
+  color: #b64b40;
+  font-size: 18px;
+}
+
+.castle-bridge {
+  position: absolute;
+  z-index: 1;
+  bottom: 75px;
+  height: 13px;
+  width: 75px;
+  background: linear-gradient(180deg, #64705a, #293d32);
+  border-top: 1px solid rgba(235, 215, 170, 0.25);
+}
+
+.bridge-left {
+  left: 5%;
+}
+
+.bridge-right {
+  right: 5%;
+}
+
+/* ========================================= */
+/* CHRISTMAS FOREST                          */
+/* ========================================= */
+
+.pine {
+  position: absolute;
+  z-index: 3;
+  bottom: 10px;
+  width: 75px;
+  height: 140px;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px rgba(20, 60, 35, 0.3));
+}
+
+/* Original tree branches */
+.pine::before,
+.pine::after,
+.pine i {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 38px solid transparent;
+  border-right: 38px solid transparent;
+  border-bottom: 75px solid #1c4533;
+  filter: drop-shadow(0 0 5px rgba(33, 83, 53, 0.25));
+}
+
+.pine::before {
+  top: 0;
+}
+
+.pine i {
+  top: 30px;
+  left: -7px;
+  border-left-width: 45px;
+  border-right-width: 45px;
+  border-bottom-width: 83px;
+  border-bottom-color: #28543c;
+}
+
+.pine::after {
+  top: 62px;
+  border-bottom-width: 75px;
+}
+
+.pine b {
+  position: absolute;
+  z-index: 0;
+  bottom: 0;
+  left: 32px;
+  width: 11px;
+  height: 26px;
+  background: #493326;
+}
+
+/* ========================================= */
+/* CHRISTMAS TREE LIGHTS                     */
+/* ========================================= */
+
+.tree-lights {
+  position: absolute;
+  z-index: 4;
+  top: 12px;
+  left: 50%;
+  width: 68px;
+  height: 112px;
+  transform: translateX(-50%);
+  pointer-events: none;
+
+  background:
+    radial-gradient(circle, #ffe28a 2.5px, transparent 3.5px) 13px 5px / 30px 25px,
+    radial-gradient(circle, #ed514b 2.5px, transparent 3.5px) 2px 18px / 32px 30px,
+    radial-gradient(circle, #79e3a4 2.5px, transparent 3.5px) 18px 12px / 35px 34px,
+    radial-gradient(circle, #ffe28a 2.5px, transparent 3.5px) 0 0 / 30px 30px;
+
+  animation: treeLights 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes treeLights {
+  from {
+    opacity: 0.7;
+    filter: brightness(0.85);
+  }
+
+  to {
+    opacity: 1;
+    filter: brightness(1.35) drop-shadow(0 0 5px rgba(255, 220, 120, 0.8));
+  }
+}
+
+/* Additional ornaments */
+.tree-lights::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, #c93d3d 3px, transparent 4px) 10px 12px / 38px 35px,
+    radial-gradient(circle, #f4d17c 3px, transparent 4px) 18px 25px / 35px 38px,
+    radial-gradient(circle, #c93d3d 3px, transparent 4px) 0 0 / 42px 42px;
+  filter: drop-shadow(0 0 4px rgba(255, 205, 110, 0.7));
+}
+
+/* ========================================= */
+/* CHRISTMAS TREE STAR                       */
+/* ========================================= */
+
+.tree-star {
+  position: absolute;
+  z-index: 6;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffe8a3;
+  font-size: 23px;
+  line-height: 1;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 12px #ffdf75,
+    0 0 25px #ffbd45;
+  animation: treeStarGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes treeStarGlow {
+  from {
+    transform: translateX(-50%) scale(0.9) rotate(-8deg);
+    text-shadow: 0 0 5px #ffdf75;
+  }
+
+  to {
+    transform: translateX(-50%) scale(1.2) rotate(8deg);
+    text-shadow:
+      0 0 8px #fff,
+      0 0 18px #ffdf75,
+      0 0 30px #ffbd45;
+  }
+}
+
+/* Tree positions */
+.pine-one {
+  left: 3%;
+  transform: scale(0.8);
+}
+
+.pine-two {
+  right: 0;
+  transform: scale(1.1);
+}
+
+.pine-three {
+  right: 18%;
+  transform: scale(0.58);
+}
+
+.pine-two .tree-lights {
+  animation-delay: 0.5s;
+}
+
+.pine-three .tree-lights {
+  animation-delay: 1s;
+}
+
+/* ========================================= */
+/* FLOATING CANDLES                          */
+/* ========================================= */
+
+.floating-candles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.candle {
+  position: absolute;
+  top: 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: floatingCandle 5s ease-in-out infinite;
+}
+
+.candle-body {
+  width: 7px;
+  height: 27px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #b8a27b, #f2e4c3, #b8a27b);
+  box-shadow:
+    0 0 12px rgba(255, 220, 150, 0.3),
+    0 0 25px rgba(255, 220, 150, 0.12);
+}
+
+.candle-flame {
+  width: 7px;
+  height: 13px;
+  margin-bottom: 2px;
+  border-radius: 50% 50% 40% 40%;
+  background: #ffdf91;
+  box-shadow:
+    0 0 8px #ffdb85,
+    0 0 20px #e9a94d,
+    0 0 35px rgba(255, 180, 70, 0.5);
+  animation: candleFlame 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes floatingCandle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-22px);
+  }
+}
+
+@keyframes candleFlame {
+  from {
+    transform: scale(0.9) rotate(-4deg);
+    opacity: 0.8;
+  }
+
+  to {
+    transform: scale(1.15) rotate(4deg);
+    opacity: 1;
+  }
+}
+
+/* ========================================= */
+/* CASTLE CAPTION                            */
+/* ========================================= */
+
+.scene-caption {
+  position: absolute;
+  z-index: 4;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  color: #e0c997;
+  font-size: 8px;
+  letter-spacing: 0.25em;
+  text-shadow: 0 0 8px rgba(215, 184, 121, 0.4);
+}
+
+.scene-caption span {
+  width: 18px;
+  height: 1px;
+  background: #bda36e;
+}
+
+.vertical-note {
+  position: absolute;
+  right: 2.4%;
+  top: 42%;
+  writing-mode: vertical-rl;
+  color: #858c7e;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+}
+
+/* ========================================= */
+/* LOWER SECTION                             */
+/* ========================================= */
+
+.lower-section {
+  text-align: center;
+  padding: 50px 20px 75px;
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 18, 16, 0.08),
+    rgba(8, 15, 14, 0.42)
+  );
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: var(--gold);
+}
+
+.ornament span {
+  width: 35px;
+  height: 1px;
+  background: rgba(215, 184, 121, 0.5);
+}
+
+.lower-kicker {
+  color: #c5a66c;
+  font-size: 8px;
+  letter-spacing: 0.27em;
+  margin: 17px 0 14px;
+}
+
+.lower-section h2 {
+  color: #f0e6d3;
+  font-size: clamp(35px, 4vw, 49px);
+  line-height: 1.02;
+  margin: 0;
+}
+
+.lower-copy {
+  max-width: 390px;
+  margin: 17px auto 19px;
+  color: #9fa69a;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.text-button {
+  border: 0;
+  background: transparent;
+  color: #dfc18a;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.text-button span {
+  font-size: 15px;
+  margin-left: 10px;
+}
+
+.text-button:hover {
+  text-shadow: 0 0 10px rgba(215, 184, 121, 0.8);
+}
+
+/* ========================================= */
+/* FOOTER                                    */
+/* ========================================= */
+
+.footer {
+  height: 57px;
+  border-top: 1px solid rgba(221, 198, 151, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: #7f897e;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  position: relative;
+  z-index: 1;
+  background: rgba(5, 12, 10, 0.2);
+}
+
+.footer-star {
+  color: #c5a66c;
+  font-size: 12px;
+}
+
+/* ========================================= */
+/* LETTER MODAL                              */
+/* ========================================= */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(3, 9, 8, 0.78);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.letter-modal {
+  width: min(520px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  position: relative;
+  padding: 43px 48px 38px;
+  text-align: center;
+  color: #433326;
+  background: radial-gradient(circle at 50% 0%, #fff4d9, #e8d5ae 72%);
+  border: 1px solid #b9955e;
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.5);
+  animation: letterAppear 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.letter-modal::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(130, 88, 48, 0.35);
+  pointer-events: none;
+}
+
+@keyframes letterAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(35px) scale(0.8) rotate(-3deg);
+    filter: blur(8px);
+  }
+
+  60% {
+    transform: translateY(-5px) scale(1.02) rotate(1deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+    filter: blur(0);
+  }
+}
+
+.close-button {
+  position: absolute;
+  top: 15px;
+  right: 19px;
+  border: 0;
+  background: transparent;
+  color: #71533a;
+  font-size: 27px;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.letter-topline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #896c43;
+  font-size: 8px;
+  letter-spacing: 0.22em;
+}
+
+.wax-seal {
+  width: 49px;
+  height: 49px;
+  display: grid;
+  place-items: center;
+  margin: 25px auto 18px;
+  border-radius: 50%;
+  color: #e4c68d;
+  background: radial-gradient(circle at 35% 30%, #b85c4d, #762e2b 72%);
+  box-shadow: 0 4px 8px rgba(77, 36, 22, 0.25);
+  animation: sealMagic 2.5s ease-in-out infinite;
+}
+
+@keyframes sealMagic {
+  0%, 100% {
+    box-shadow: 0 4px 8px rgba(77, 36, 22, 0.25);
+  }
+
+  50% {
+    box-shadow:
+      0 0 15px rgba(184, 92, 77, 0.6),
+      0 0 30px rgba(215, 184, 121, 0.35);
+  }
+}
+
+.letter-to {
+  color: #92764e;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  margin: 0 0 3px;
+}
+
+.letter-modal h2 {
+  font-size: 40px;
+  margin: 0;
+  color: #453326;
+}
+
+.letter-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #9e7747;
+  margin: 13px 0 20px;
+}
+
+.letter-divider span {
+  height: 1px;
+  width: 50px;
+  background: #b99a6b;
+}
+
+.letter-body {
+  white-space: pre-line;
+  text-align: left;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #554330;
+}
+
+.letter-signoff {
+  margin-top: 23px;
+  font-family: "Cormorant Garamond", serif;
+  color: #745a3e;
+  font-size: 15px;
+}
+
+.letter-signoff em {
+  display: block;
+  font-size: 20px;
+  color: #843b33;
+}
+
+.letter-close {
+  margin-top: 17px;
+  border: 1px solid #9d784b;
+  background: #803b34;
+  color: #f8e8c9;
+  padding: 12px 18px;
+  font-size: 8px;
+  letter-spacing: 0.17em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.letter-close:hover {
+  box-shadow: 0 0 20px rgba(143, 61, 55, 0.5);
+  transform: translateY(-2px);
+  text-shadow: 0 0 10px rgba(215, 184, 121, 0.8);
+}
+
+/* ========================================= */
+/* MAGICAL CURSOR                            */
+/* ========================================= */
+
+.magic-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.magic-particle {
+  position: fixed;
+  color: #e9c77f;
+  font-size: 12px;
+  pointer-events: none;
+  text-shadow:
+    0 0 8px #f5d78e,
+    0 0 15px #d8a94e;
+  animation: magicParticle 0.9s ease-out forwards;
+}
+
+@keyframes magicParticle {
+  0% {
+    opacity: 1;
+    transform: scale(0.3) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.3) rotate(90deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(180deg) translateY(-25px);
+  }
+}
+
+/* ========================================= */
+/* MAGICAL EFFECTS                           */
+/* ========================================= */
+
+.brand-mark,
+.primary-button,
+.wax-seal,
+.letter-close {
+  transition: all 0.3s ease;
+}
+
+@keyframes magicalLight {
+  from {
+    opacity: 0.65;
+    filter: brightness(0.9);
+  }
+
+  to {
+    opacity: 1;
+    filter: brightness(1.35);
+  }
+}
+
+/* ========================================= */
+/* SPELL EFFECT                              */
+/* ========================================= */
+
+.spell-active .letter-modal {
+  animation: spellReveal 1.2s ease-out;
+}
+
+@keyframes spellReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-8deg);
+    filter: brightness(2) blur(12px);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.04) rotate(2deg);
+    filter: brightness(1.3);
+  }
+
+  100% {
+    transform: scale(1) rotate(0);
+    filter: brightness(1);
+  }
+}
+
+/* ========================================= */
+/* TABLET RESPONSIVE                         */
+/* ========================================= */
+
+@media (max-width: 800px) {
+  .topbar {
+    padding: 0 5%;
+    height: 70px;
+  }
+
+  .topbar-right {
+    gap: 12px;
+  }
+
+  .season-label {
+    display: none;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 55px 7% 25px;
+  }
+
+  .hero-copy {
+    padding-bottom: 35px;
+  }
+
+  .castle-scene {
+    width: 100%;
+    height: 340px;
+    background:
+      radial-gradient(
+        ellipse at 50% 65%,
+        rgba(218, 170, 94, 0.18),
+        transparent 40%
+      ),
+      linear-gradient(180deg, #101d25, #172c30 65%, #14251f);
+  }
+
+  .castle {
+    transform: translateX(-50%) scale(0.82);
+    transform-origin: bottom center;
+    width: 520px;
+  }
+
+  .vertical-note {
+    display: none;
+  }
+
+  .lower-section {
+    padding-top: 45px;
+  }
+
+  .floating-candles {
+    opacity: 0.75;
+  }
+}
+
+/* ========================================= */
+/* MOBILE RESPONSIVE                         */
+/* ========================================= */
+
+@media (max-width: 480px) {
+  .brand {
+    font-size: 8px;
+    letter-spacing: 0.16em;
+  }
+
+  .sound-button span {
+    display: none;
+  }
+
+  h1 {
+    font-size: 48px;
+  }
+
+  .hero-description {
+    font-size: 12px;
+  }
+
+  .castle-scene {
+    height: 280px;
+  }
+
+  .castle {
+    transform: translateX(-50%) scale(0.67);
+  }
+
+  .moon {
+    width: 48px;
+    height: 48px;
+    right: 15%;
+  }
+
+  .magic-particle {
+    font-size: 10px;
+  }
+
+  .candle {
+    transform: scale(0.8);
+  }
+
+  .letter-modal {
+    padding: 38px 27px 30px;
+  }
+
+  .letter-body {
+    font-size: 16px;
+  }
+
+  .footer {
+    gap: 10px;
+    font-size: 7px;
+  }
+}
+
+/* ========================================= */
+/* ACCESSIBILITY                             */
+/* ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .moon,
+  .castle-scene::after,
+  .star-field i,
+  .magic-particle,
+  .candle,
+  .candle-flame,
+  .wax-seal,
+  .window,
+  .tower b,
+  .castle-wing span,
+  .tree-lights,
+  .tree-star {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* ========================================= */
+/* PASSWORD PROTECTION                      */
+/* ========================================= */
+
+.password-modal {
+  width: min(430px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  position: relative;
+  padding: 43px 38px 38px;
+  text-align: center;
+  color: #f2e7d0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(215, 184, 121, 0.13), transparent 45%),
+    linear-gradient(145deg, #1b3028, #0d1916 78%);
+  border: 1px solid rgba(215, 184, 121, 0.65);
+  box-shadow:
+    0 25px 90px rgba(0, 0, 0, 0.6),
+    0 0 35px rgba(215, 184, 121, 0.12);
+  animation: letterAppear 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.password-modal::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(215, 184, 121, 0.2);
+  pointer-events: none;
+}
+
+.password-modal .letter-topline {
+  color: #d7b879;
+}
+
+.password-icon {
+  margin: 25px 0 13px;
+  font-size: 39px;
+  filter: drop-shadow(0 0 12px rgba(215, 184, 121, 0.35));
+}
+
+.password-modal h2 {
+  margin: 0;
+  color: #f2dfb8;
+  font-size: clamp(27px, 5vw, 34px);
+}
+
+.password-description {
+  max-width: 310px;
+  margin: 13px auto 22px;
+  color: #b7b4a5;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.password-modal input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+  outline: none;
+  color: #f5ead4;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(215, 184, 121, 0.45);
+  border-radius: 2px;
+  text-align: center;
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 0.28em;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.password-modal input:focus {
+  border-color: #e8ca8c;
+  box-shadow: 0 0 16px rgba(215, 184, 121, 0.18);
+}
+
+.password-modal input::placeholder {
+  color: #858d80;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.password-modal .password-error {
+  margin: 12px 0 0;
+  color: #ff9287;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.password-modal .password-submit {
+  width: 100%;
+  margin-top: 19px;
+}
+
+.password-close {
+  color: #d7c49e;
+}
+
+@media (max-width: 480px) {
+  .password-modal {
+    padding: 40px 25px 30px;
+  }
+}
+
+/* Keep the password dialog animation subtle for reduced-motion users. */
+@media (prefers-reduced-motion: reduce) {
+  .password-modal {
+    animation: none;
+  }
+}
+.flower-tulip{
+  font-size: 40px;
+  font-style: normal;
+  display: inline-block;
+}
+
+
+/* ========================================= */
+/* CHILDHOOD MEMORIES SECTION                */
+/* ========================================= */
+
+.memories-section {
+  position: relative;
+  z-index: 1;
+  padding: 35px 7.2% 75px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(8, 15, 14, 0.42), rgba(16, 27, 25, 0.2));
+}
+
+.memories-ornament {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  color: var(--gold);
+}
+
+.memories-ornament span {
+  width: 35px;
+  height: 1px;
+  background: rgba(215, 184, 121, 0.5);
+}
+
+.memories-kicker {
+  margin: 15px 0 20px;
+  color: #c5a66c;
+  font-size: 8px;
+  letter-spacing: 0.27em;
+}
+
+.memories-card {
+  width: min(720px, 100%);
+  min-height: 190px;
+  padding: 32px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 0 auto;
+  color: var(--cream);
+  cursor: pointer;
+  border: 1px solid rgba(215, 184, 121, 0.42);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(215, 184, 121, 0.13), transparent 65%),
+    linear-gradient(135deg, rgba(30, 52, 43, 0.88), rgba(13, 25, 21, 0.95));
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.memories-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3), 0 0 25px rgba(215, 184, 121, 0.12);
+}
+
+.memories-card-icon {
+  color: var(--gold);
+  font-size: 30px;
+}
+
+.memories-card-title {
+  max-width: 570px;
+  color: #f2e7d0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(25px, 4vw, 37px);
+  line-height: 1.15;
+}
+
+.memories-card-hint {
+  color: #d7b879;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+}
+
+.memories-backdrop {
+  z-index: 12;
+}
+
+.memories-modal {
+  width: min(850px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 42px 38px 30px;
+  text-align: center;
+  color: var(--cream);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(215, 184, 121, 0.13), transparent 42%),
+    linear-gradient(145deg, #1b3028, #0d1916 78%);
+  border: 1px solid rgba(215, 184, 121, 0.65);
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.65), 0 0 35px rgba(215, 184, 121, 0.1);
+  animation: letterAppear 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.memories-modal::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(215, 184, 121, 0.2);
+  pointer-events: none;
+}
+
+.memories-close {
+  color: #d7c49e;
+}
+
+.memories-modal h2 {
+  margin: 22px 0 5px;
+  color: #f2dfb8;
+  font-size: clamp(32px, 5vw, 43px);
+}
+
+.memories-modal-description,
+.memories-footer-note {
+  color: #b7b4a5;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.memories-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 25px 0 18px;
+}
+
+.memory-photo {
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  padding: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(215, 184, 121, 0.45);
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.memory-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+.memory-photo:hover img {
+  transform: scale(1.06);
+  filter: brightness(1.08);
+}
+
+.memories-footer-note {
+  margin: 15px 0 0;
+  color: #d7b879;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 16px;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .memories-section {
+    padding: 25px 6% 55px;
+  }
+
+  .memories-modal {
+    padding: 40px 22px 25px;
+  }
+
+  .memories-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memories-card,
+  .memory-photo img {
+    transition: none;
+  }
+
+  .memories-modal {
+    animation: none;
+  }
+}
